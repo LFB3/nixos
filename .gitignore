@@ -1,0 +1,18 @@
+# Nix-Build-Ergebnisse
+result
+result-*
+
+# Echte Geheimnisse (niemals committen)
+*.key
+*.pem
+*.crt
+*.pfx
+id_rsa
+id_ed25519
+.env
+.env.*
+*.secret
+password*
+
+# Sicherheitsnetz: Klartext-Secrets dieser Namen fernhalten
+secrets.nix

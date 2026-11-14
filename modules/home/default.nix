@@ -1,0 +1,15 @@
+{ config, pkgs, ... }:
+{
+  imports = [
+    ./zsh.nix
+    ./hyprland.nix
+    ./waybar.nix
+    ./firefox.nix
+    ./vicinae.nix
+    ./gaming.nix        # NEU
+  ];
+
+  home.username = "luca";
+  home.homeDirectory = "/home/luca";
+  home.stateVersion = "26.05";
+}

@@ -1,0 +1,8 @@
+# ~/.zprofile (Login-Shell)
+
+export LANG=de_DE.UTF-8
+
+# Hyprland automatisch auf TTY1 starten (kein Display-Manager)
+if [ -z "$WAYLAND_DISPLAY" ] && [ "$(tty)" = "/dev/tty1" ]; then
+  exec Hyprland
+fi

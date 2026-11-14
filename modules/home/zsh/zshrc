@@ -1,0 +1,22 @@
+# ~/.zshrc
+
+export LANG=de_DE.UTF-8
+
+# History
+HISTFILE=~/.zsh_history
+HISTSIZE=10000
+SAVEHIST=10000
+setopt HIST_IGNORE_DUPS
+setopt SHARE_HISTORY
+
+# Completion
+autoload -Uz compinit && compinit
+
+# Aliase
+alias ll='ls -lah'
+alias la='ls -A'
+alias l='ls -CF'
+alias rebuild='sudo nixos-rebuild switch --flake ~/nixos'
+
+# Prompt
+PROMPT='%F{green}%n@%m%f %F{blue}%~%f %# '
