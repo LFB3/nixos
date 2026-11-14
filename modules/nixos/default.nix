@@ -8,5 +8,6 @@
     ./apps.nix
     ./gaming.nix
     ./agenix.nix
+    ./unfree.nix
   ];
 }

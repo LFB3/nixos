@@ -6,7 +6,8 @@
     ./waybar.nix
     ./firefox.nix
     ./vicinae.nix
-    ./gaming.nix        # NEU
+    ./gaming.nix
+    ./vesktop.nix
   ];
 
   home.username = "luca";

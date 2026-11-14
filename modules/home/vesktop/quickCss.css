@@ -1,0 +1,67 @@
+@import url("https://catppuccin.github.io/discord/dist/catppuccin-mocha.theme.css");
+@import url("https://raw.githubusercontent.com/amozeo/discord-css-snippets/refs/heads/main/snippets/compact-memberlist.css");
+@import url("https://raw.githubusercontent.com/amozeo/discord-css-snippets/refs/heads/main/snippets/compact-search-button.css");
+@import url("https://raw.githubusercontent.com/Krammeth/css-snippets/refs/heads/main/CompactButtons.css");
+@import url("https://raw.githubusercontent.com/yiruzu/vencord-snippets/refs/heads/main/snippets/UserActivityRedesign/import.css");
+
+[class*='membersGroup']:has([role=button]),
+[class*='member'] [class*='container']:has([class*='badges']) {
+  display: none;
+}
+
+
+.captchaContainer_deee3a iframe {
+    filter: 
+        invert(1) 
+        hue-rotate(180deg) 
+        brightness(1.3)
+        hue-rotate(230deg) 
+        saturate(1.4)
+        contrast(1.1) !important;
+    border-radius: 10px;
+}
+
+:root {
+  --font-primary: "JetBrainsMono Nerd Font";
+  --font-display: "JetBrainsMono Nerd Font";
+  --font-headline: "JetBrainsMono Nerd Font";
+  --font-code: "JetBrainsMono Nerd Font";
+}
+
+/* Hide Quick Reacts */
+
+.f7ecaca5c80dbf3a-button:has(> div),
+.f84418acfdbdfe54-separator {
+    width: 0;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    height: 0;
+    opacity: 0;
+    transition: min-width var(--animation-speed) ease-out,
+                width     var(--animation-speed) ease-out,
+                height    var(--animation-speed) ease-out,
+                padding   var(--animation-speed) ease-out,
+                opacity   var(--animation-speed) ease-out;
+}
+
+._5126c0cd07f243a0-buttonsInner:hover > :not(.f84418acfdbdfe54-separator) {
+    width: 24px;
+    height: 24px;
+    min-width: 24px;
+    padding: 2px;
+    opacity: 1;
+    > div {
+        width: 20px;
+        height: 20px;
+        opacity: 1;
+        transform: .4s cubic-bezier(.16,1,.3,1)
+    }
+}
+
+._5126c0cd07f243a0-buttonsInner:hover > .f84418acfdbdfe54-separator {
+    width: 1px;
+    height: 24px;
+    margin: 2px 4px;
+    opacity: 1;
+}

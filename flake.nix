@@ -14,19 +14,13 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # NEU: Proton-GE & Co.
-    nix-gaming = {
-      url = "github:fufexan/nix-gaming";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     agenix = {
       url = "github:ryantm/agenix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
 
-  outputs = { nixpkgs, home-manager, firefox-addons, nix-gaming, agenix, ... }@inputs:
+  outputs = { nixpkgs, home-manager, firefox-addons, agenix, ... }@inputs:
   let
     system = "x86_64-linux";
   in {
