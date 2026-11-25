@@ -18,5 +18,6 @@ alias la='ls -A'
 alias l='ls -CF'
 alias rebuild='sudo nixos-rebuild switch --flake ~/nixos'
 
+alias rebuild-hm='nix run nixpkgs#home-manager -- switch --flake .#luca'
 # Prompt
 PROMPT='%F{green}%n@%m%f %F{blue}%~%f %# '

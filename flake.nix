@@ -18,9 +18,14 @@
       url = "github:ryantm/agenix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    stylix = {
+      url = "github:nix-community/stylix/master";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
-  outputs = { nixpkgs, home-manager, firefox-addons, agenix, ... }@inputs:
+  outputs = { nixpkgs, home-manager, firefox-addons, agenix, stylix, ... }@inputs:
   let
     system = "x86_64-linux";
   in {
@@ -34,6 +39,7 @@
           agenix.nixosModules.default  
           home-manager.nixosModules.home-manager
           ./modules/home-manager.nix
+          stylix.nixosModules.stylix
         ];
       };
 
@@ -46,7 +52,13 @@
           agenix.nixosModules.default  
           home-manager.nixosModules.home-manager
           ./modules/home-manager.nix
+          stylix.nixosModules.stylix
         ];
+      };
+      homeConfigurations.luca = home-manager.lib.homeManagerConfiguration {
+        pkgs = nixpkgs.legacyPackages.${system};
+        extraSpecialArgs = { inherit inputs; };
+        modules = [ ./modules/home/default.nix ];
       };
     };
   };

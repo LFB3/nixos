@@ -4,13 +4,14 @@
     git
     curl
     wget
-    htop
+    btop
     ripgrep
     fd
     unzip
     vim
 
     # Entwicklung
+    gcc
     vscode
     jetbrains.rust-rover
     cargo

@@ -19,7 +19,7 @@ hl.monitor({
     output   = "eDP-1",
     mode     = "1920x1080@60",
     position = "0x0",
-    scale    = "1.5",
+    scale    = "1",
 })
 
 
@@ -42,7 +42,7 @@ local vicinae     = "vicinae"
 -- Or execute your favorite apps at launch like this:
 --
 hl.on("hyprland.start", function () 
-  hl.exec_cmd("waybar & hyprpaper & vicinae serve & hypridle")
+  hl.exec_cmd("waybar & hyprpaper & vicinae server & hypridle")
 end)
 
 
