@@ -395,11 +395,3 @@ hl.window_rule({
     move  = "20 monitor_h-120",
     float = true,
 })
-
--- Don't let hypridle lock/blank the screen while any window is fullscreen (videos, etc.)
-hl.window_rule({
-    name  = "idle-inhibit-fullscreen",
-    match = { class = ".*" },
-
-    idle_inhibit = "fullscreen",
-})

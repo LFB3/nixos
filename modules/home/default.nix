@@ -10,6 +10,7 @@
     ./vesktop.nix
     ./stylix.nix
     ./xdg.nix
+    ./git.nix
   ];
 
   home.username = "luca";
