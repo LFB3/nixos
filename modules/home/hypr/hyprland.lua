@@ -22,6 +22,30 @@ hl.monitor({
     scale    = "1",
 })
 
+-- PC: LG UltraGear 4K (main) — 144Hz, scale 1.5 => 2560x1440 logical
+hl.monitor({
+    output   = "desc:LG Electronics LG ULTRAGEAR 406NTGY7V183",
+    mode     = "3840x2160@144",
+    position = "0x0",
+    scale    = "1.5",
+})
+
+-- PC: Samsung C27F591 (secondary) — right of the LG
+hl.monitor({
+    output   = "desc:Samsung Electric Company C27F591 HTPM300272",
+    mode     = "1920x1080@60",
+    position = "2560x0",
+    scale    = "1",
+})
+
+-- Fallback for any other monitor (e.g. projectors)
+hl.monitor({
+    output   = "",
+    mode     = "preferred",
+    position = "auto",
+    scale    = "auto",
+})
+
 
 ---------------------
 ---- MY PROGRAMS ----
@@ -42,7 +66,7 @@ local vicinae     = "vicinae"
 -- Or execute your favorite apps at launch like this:
 --
 hl.on("hyprland.start", function () 
-  hl.exec_cmd("waybar & hyprpaper & vicinae server & hypridle")
+  hl.exec_cmd("waybar & hyprpaper & vicinae server") -- hypridle runs as a systemd user service
 end)
 
 
@@ -274,6 +298,14 @@ hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit"))    -- dwindle only
 hl.bind(mainMod .. " + SPACE", hl.dsp.exec_cmd("vicinae toggle"))
 hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("hyprlock"))
 
+-- Screenshots (hyprshot: saves to ~/Bilder/screenshots and copies to clipboard)
+local screenshotDir = "$HOME/Bilder/screenshots"
+hl.bind("Print",         hl.dsp.exec_cmd("mkdir -p " .. screenshotDir .. " && hyprshot -m output -m active -o " .. screenshotDir))
+hl.bind("SHIFT + Print", hl.dsp.exec_cmd("mkdir -p " .. screenshotDir .. " && hyprshot -m region -o " .. screenshotDir))
+
+-- Color picker: click a pixel, hex code is copied to clipboard
+hl.bind(mainMod .. " + Print", hl.dsp.exec_cmd("hyprpicker -a"))
+
 -- Move focus with mainMod + arrow keys
 hl.bind(mainMod .. " + h", hl.dsp.focus({ direction = "left" }))
 hl.bind(mainMod .. " + l", hl.dsp.focus({ direction = "right" }))
@@ -362,4 +394,12 @@ hl.window_rule({
 
     move  = "20 monitor_h-120",
     float = true,
+})
+
+-- Don't let hypridle lock/blank the screen while any window is fullscreen (videos, etc.)
+hl.window_rule({
+    name  = "idle-inhibit-fullscreen",
+    match = { class = ".*" },
+
+    idle_inhibit = "fullscreen",
 })

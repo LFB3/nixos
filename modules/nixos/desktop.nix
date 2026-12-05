@@ -29,6 +29,8 @@
     wl-clipboard
     grim               # Screenshots
     slurp              # Bereich für Screenshots auswählen
+    hyprshot           # Screenshot-Wrapper (grim + slurp + wl-copy)
+    hyprpicker         # Color picker
   ];
 
   # Wayland-Portale
