@@ -9,6 +9,7 @@
     ./gaming.nix
     ./vesktop.nix
     ./stylix.nix
+    ./xdg.nix
   ];
 
   home.username = "luca";
