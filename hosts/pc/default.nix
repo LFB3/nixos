@@ -1,4 +1,7 @@
 { config, pkgs, inputs, ... }:
+let
+  tobii-linux = pkgs.callPackage ../../pkgs/tobii-linux.nix { };
+in
 {
   imports = [
     ./hardware-configuration.nix
@@ -7,6 +10,14 @@
     ../../modules/nixos/secureboot.nix
     ../../modules/nixos/gaming/star-citizen.nix   # NEU
   ];
+
+  # Tobii Eye Tracker 5 (https://github.com/Tropaion/Tobii_Linux)
+  environment.systemPackages = [
+    pkgs.unityhub
+    tobii-linux
+  ];
+  services.udev.packages = [ tobii-linux ];
+  hardware.uinput.enable = true;  # virtueller Joystick fuer Head-Tracking
 
   networking.hostName = "pc";
 

@@ -10,6 +10,7 @@
     ./agenix.nix
     ./unfree.nix
     ./nix.nix
+    ./oom.nix
     ./power-management.nix
     ./stylix.nix
   ];

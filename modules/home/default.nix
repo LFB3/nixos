@@ -12,6 +12,8 @@
     ./xdg.nix
     ./git.nix
     ./kitty.nix
+    ./mako.nix
+    ./mopidy.nix
   ];
 
   home.username = "luca";

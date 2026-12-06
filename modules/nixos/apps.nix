@@ -9,6 +9,8 @@
     fd
     unzip
     vim
+    coppwr   # PipeWire-Graph/Patchbay
+    blender
 
     # Entwicklung
     gcc
