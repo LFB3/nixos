@@ -6,9 +6,9 @@ let
     src = pkgs.fetchFromGitHub {
       owner = "starcitizen-lug";
       repo = "lug-helper";
-      rev = "main";
-      # Beim ersten Build meckert Nix und zeigt dir den korrekten Hash an.
-      hash = "1pglm7iw45135xi1dxga484fs8aa2q4h66hy6ia9vk61vcm1djbr";
+      rev = "3617fb5eb08644f711642ea6f03af30668089ced";
+      # Update: git ls-remote + nix run nixpkgs#nix-prefetch-github -- starcitizen-lug lug-helper --rev <commit>
+      hash = "sha256-f8m7RUlE/YoAt+y4Vsuf9zdUL5UdUdEOx0MLn2CqAuU=";
     };
 
     nativeBuildInputs = [ pkgs.makeWrapper ];

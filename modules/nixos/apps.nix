@@ -19,5 +19,6 @@
     rustfmt
     clippy
     rust-analyzer
+    claude-code
   ];
 }
