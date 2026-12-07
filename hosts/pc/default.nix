@@ -8,6 +8,7 @@ in
     ../../modules/nixos/networking/pc.nix
     ../../modules/nixos/nvidia.nix
     ../../modules/nixos/secureboot.nix
+    ./windows-mount.nix
     ../../modules/nixos/gaming/star-citizen.nix   # NEU
   ];
 
