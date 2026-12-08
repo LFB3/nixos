@@ -113,7 +113,7 @@ in
     script = ''
       ${mc.mc-wait-ready}/bin/mc-wait-ready
       ${mc.mc-cmd}/bin/mc-cmd worldborder center 0 0
-      ${mc.mc-cmd}/bin/mc-cmd worldborder set 20000
+      ${mc.mc-cmd}/bin/mc-cmd worldborder set 8000
     '';
   };
 
