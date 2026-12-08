@@ -19,6 +19,19 @@
   # Serielle Konsole -> "Console connection" im Oracle-Dashboard funktioniert
   boot.kernelParams = [ "console=ttyAMA0,115200" "console=tty1" ];
 
+  # Automatisch die Config aus GitHub holen und anwenden (Pull alle 5 Minuten).
+  # Die lokale Kopie in /etc/nixos wird dafür nicht gebraucht.
+  system.autoUpgrade = {
+    enable = true;
+    flake = "github:LFB3/nixos#oracle";
+    dates = "*:0/5";
+    randomizedDelaySec = "30s";
+    allowReboot = false;
+    # --refresh: GitHub nicht aus dem Nix-Cache (1 h) lesen, sondern immer neu abfragen.
+    # Kein --update-input: es gilt exakt die flake.lock aus dem Repo.
+    flags = [ "--refresh" ];
+  };
+
   # Version der Erstinstallation (danach nicht mehr ändern)
   system.stateVersion = "26.05";
 }
