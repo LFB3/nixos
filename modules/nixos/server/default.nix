@@ -38,8 +38,8 @@ in
   };
 
   networking.useDHCP = true;
-  # Firewall: nur SSH (weitere Ports im Oracle-Dashboard UND hier freigeben)
-  networking.firewall.allowedTCPPorts = [ 22 25565 19132 ];
+  # Firewall: SSH, Minecraft, Navidrome (weitere Ports im Oracle-Dashboard UND hier freigeben)
+  networking.firewall.allowedTCPPorts = [ 22 25565 19132 4533 ];
   networking.firewall.allowedUDPPorts = [ 19132 ];
 
   zramSwap.enable = true;

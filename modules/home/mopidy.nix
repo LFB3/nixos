@@ -15,7 +15,13 @@ let
     '';
   };
 
-  # Zugangsdaten liegen bewusst NICHT im Repo / Nix-Store, sondern hier:
+  # Navidrome läuft auf dem oracle-Host (modules/nixos/server/navidrome.nix).
+  # Zugangsdaten + URL liegen bewusst NICHT im Repo / Nix-Store, sondern hier, Inhalt:
+  #   [subidy]
+  #   enabled = true
+  #   url = http://<oracle-ip>:4533
+  #   username = <navidrome-user>
+  #   password = <navidrome-passwort>
   secretsFile = "${config.xdg.configHome}/mopidy/subidy.conf";
 
   mopidyConf = (pkgs.formats.ini { }).generate "mopidy.conf" {
