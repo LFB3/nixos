@@ -15,14 +15,15 @@ let
     '';
   };
 
-  # Navidrome läuft auf dem oracle-Host (modules/nixos/server/navidrome.nix).
-  # Zugangsdaten + URL liegen bewusst NICHT im Repo / Nix-Store, sondern hier, Inhalt:
+  # Subidy-Zugangsdaten kommen aus dem agenix-Secret secrets/mopidy-subidy.age
+  # (System-Modul modules/nixos/agenix.nix, entschlüsselt nach /run/agenix/mopidy-subidy).
+  # Klartext-Inhalt:
   #   [subidy]
   #   enabled = true
-  #   url = http://<oracle-ip>:4533
+  #   url = https://<navidrome-hostname>
   #   username = <navidrome-user>
   #   password = <navidrome-passwort>
-  secretsFile = "${config.xdg.configHome}/mopidy/subidy.conf";
+  secretsFile = "/run/agenix/mopidy-subidy";
 
   mopidyConf = (pkgs.formats.ini { }).generate "mopidy.conf" {
     mpd = {

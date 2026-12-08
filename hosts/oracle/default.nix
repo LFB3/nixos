@@ -9,6 +9,7 @@
     ../../modules/nixos/server/minecraft/minecraft.nix
     ../../modules/nixos/server/minecraft/backup.nix
     ../../modules/nixos/server/navidrome.nix
+    ../../modules/nixos/server/cloudflared.nix
   ];
 
   networking.hostName = "oracle";

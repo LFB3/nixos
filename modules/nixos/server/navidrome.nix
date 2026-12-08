@@ -1,12 +1,12 @@
 # Navidrome (Subsonic-kompatibler Musikserver). Mopidy auf dem PC greift per Subsonic-API darauf zu.
-# Firewall-Port 4533 steht in modules/nixos/server/default.nix (zusätzlich im Oracle-Dashboard freigeben).
+# Erreichbar über cloudflared.nix (Tunnel -> localhost:4533), kein offener Port.
 { ... }:
 {
   services.navidrome = {
     enable = true;
     openFirewall = false;
     settings = {
-      Address = "0.0.0.0";
+      Address = "127.0.0.1"; # nur über den Cloudflare Tunnel erreichbar
       Port = 4533;
       MusicFolder = "/srv/music";
       LogLevel = "info";
