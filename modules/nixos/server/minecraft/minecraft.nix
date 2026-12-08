@@ -51,7 +51,7 @@ in
         "-XX:G1MixedGCCountTarget=4"
         "-XX:InitiatingHeapOccupancyPercent=15"
         "-XX:G1MixedGCLiveThresholdPercent=90"
-        "-XX:G1RSetUpdatingPauseIntervalMillis=0"
+        "-XX:G1RSetUpdatingPauseTimePercent=5"
         "-XX:SurvivorRatio=32"
         "-XX:+PerfDisableSharedMem"
         "-XX:MaxTenuringThreshold=1"
