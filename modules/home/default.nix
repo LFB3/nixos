@@ -11,6 +11,7 @@
     ./stylix.nix
     ./xdg.nix
     ./git.nix
+    ./ssh.nix
     ./kitty.nix
     ./mako.nix
     ./mopidy.nix
