@@ -7,7 +7,7 @@
       # Oracle-Cloud-Instanz: `ssh oracle`
       oracle = {
         hostname = "92.5.56.79";
-        user = "opc";
+        user = "luca";
         identityFile = "~/.ssh/id_rsa";
         addKeysToAgent = "yes";
       };
