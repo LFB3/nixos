@@ -3,6 +3,7 @@
   imports = [
     ./hardware-configuration.nix
     ../../modules/nixos/networking/laptop.nix
+    ../../modules/nixos/secureboot.nix
   ];
 
   networking.hostName = "laptop";
