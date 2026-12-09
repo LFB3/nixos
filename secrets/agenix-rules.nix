@@ -7,4 +7,5 @@ in
 {
   "mopidy-subidy.age".publicKeys = [ luca ];
   "cloudflared-token.age".publicKeys = [ luca oracle ];
+  "webhook-secret.age".publicKeys = [ luca oracle ];
 }

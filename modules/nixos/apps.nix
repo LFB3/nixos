@@ -1,4 +1,4 @@
-{ config, pkgs, ... }:
+{ config, pkgs, inputs, ... }:
 {
   environment.systemPackages = with pkgs; [
     git
@@ -22,5 +22,6 @@
     clippy
     rust-analyzer
     claude-code
+    (callPackage ../../pkgs/claude-desktop.nix { inherit inputs; })   # inoffizieller Linux-Build
   ];
 }

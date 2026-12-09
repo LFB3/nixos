@@ -10,6 +10,7 @@
     ../../modules/nixos/server/minecraft/backup.nix
     ../../modules/nixos/server/navidrome.nix
     ../../modules/nixos/server/cloudflared.nix
+    ../../modules/nixos/server/deploy-webhook.nix
   ];
 
   networking.hostName = "oracle";
@@ -26,12 +27,11 @@
   # Serielle Konsole -> "Console connection" im Oracle-Dashboard funktioniert
   boot.kernelParams = [ "console=ttyAMA0,115200" "console=tty1" ];
 
-  # Automatisch die Config aus GitHub holen und anwenden (Pull alle 5 Minuten).
+  # Config aus GitHub holen und anwenden; ausgelöst per Push-Webhook (modules/nixos/server/deploy-webhook.nix), Timer nur Backup (täglich).
   # Die lokale Kopie in /etc/nixos wird dafür nicht gebraucht.
   system.autoUpgrade = {
     enable = true;
     flake = "github:LFB3/nixos#oracle";
-    dates = "*:0/5";
     randomizedDelaySec = "30s";
     allowReboot = false;
     # --refresh: GitHub nicht aus dem Nix-Cache (1 h) lesen, sondern immer neu abfragen.
