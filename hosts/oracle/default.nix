@@ -9,6 +9,7 @@
     ../../modules/nixos/server/minecraft/minecraft.nix
     ../../modules/nixos/server/minecraft/backup.nix
     ../../modules/nixos/server/navidrome.nix
+    ../../modules/nixos/server/music-sync
     ../../modules/nixos/server/cloudflared.nix
     ../../modules/nixos/server/deploy-webhook.nix
   ];

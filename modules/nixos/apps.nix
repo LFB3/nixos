@@ -22,6 +22,6 @@
     clippy
     rust-analyzer
     claude-code
-    (callPackage ../../pkgs/claude-desktop.nix { inherit inputs; })   # inoffizieller Linux-Build
+    inputs.claude-desktop.packages.${pkgs.stdenv.hostPlatform.system}.claude-desktop-fhs   # inoffizieller Linux-Build (aaddrick/claude-desktop-debian)
   ];
 }

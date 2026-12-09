@@ -21,3 +21,13 @@ alias rebuild='sudo nixos-rebuild switch --flake ~/nixos'
 alias rebuild-hm='nix run nixpkgs#home-manager -- switch --flake .#luca'
 # Prompt
 PROMPT='%F{green}%n@%m%f %F{blue}%~%f %# '
+
+
+# yazi: `y` startet yazi und wechselt beim Beenden in das zuletzt besuchte Verzeichnis
+function y() {
+  local tmp="$(mktemp -t yazi-cwd.XXXXXX)" cwd
+  yazi "$@" --cwd-file="$tmp"
+  IFS= read -r -d '' cwd < "$tmp"
+  [ -n "$cwd" ] && [ "$cwd" != "$PWD" ] && builtin cd -- "$cwd"
+  rm -f -- "$tmp"
+}
