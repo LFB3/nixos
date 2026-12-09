@@ -148,6 +148,7 @@ def download(ids: list[str], outdir: Path) -> list[str]:
             "--retry-sleep", "exp=1:60",
             "--sleep-interval", "1", "--max-sleep-interval", "4",
             "--concurrent-fragments", "4",
+            "--remote-components", "ejs:github",  # JS-Challenge-Solver von GitHub laden
             "-o", str(outdir / "%(id)s.%(ext)s"),
         ]
         if COOKIES.exists():
