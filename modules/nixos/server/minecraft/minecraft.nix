@@ -69,7 +69,7 @@ in
         online-mode = true;
         max-players = 30;
 
-        # Whitelist an, Inhalt wird per Konsole gepflegt (nicht deklarativ).
+        # Whitelist an, Inhalt steht unten in `whitelist` (deklarativ).
         white-list = true;
         enforce-whitelist = true;
 
@@ -78,6 +78,20 @@ in
 
         # Kein RCON: Befehle gehen über die tmux-Konsole (mc-cmd).
         enable-rcon = false;
+      };
+
+      # Java-Spieler: Name = UUID (https://api.mojang.com/users/profiles/minecraft/<Name>).
+      # Achtung: Die Datei wird bei jedem Start neu geschrieben, per mc-cmd hinzugefügte Spieler gehen verloren.
+      whitelist = {
+        Lukas_11M = "b01c6e3c-c9e3-4d3f-8fd1-febe257f0ccb";
+      };
+
+      operators = {
+        Lukas_11M = {
+          uuid = "b01c6e3c-c9e3-4d3f-8fd1-febe257f0ccb";
+          level = 4;
+          bypassesPlayerLimit = true;
+        };
       };
 
       # Plugin-JARs als Symlinks aus dem Nix-Store.
