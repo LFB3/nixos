@@ -5,9 +5,6 @@
     (modulesPath + "/profiles/qemu-guest.nix")
     ./disk.nix
     ../../modules/nixos/server/default.nix
-    inputs.nix-minecraft.nixosModules.minecraft-servers
-    ../../modules/nixos/server/minecraft/minecraft.nix
-    ../../modules/nixos/server/minecraft/backup.nix
     ../../modules/nixos/server/navidrome.nix
     ../../modules/nixos/server/music-sync
     ../../modules/nixos/server/cloudflared.nix
@@ -15,8 +12,6 @@
   ];
 
   networking.hostName = "oracle";
-
-  nixpkgs.overlays = [ inputs.nix-minecraft.overlay ];
 
   # UEFI-Boot (ARM-Shapes von Oracle booten immer per UEFI)
   boot.loader.systemd-boot.enable = true;
