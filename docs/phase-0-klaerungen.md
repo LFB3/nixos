@@ -68,7 +68,7 @@ Belege aus dem Quellcode des Panels (`newbedwars-panel`, Version 2.9-beta):
 
 **Quellen.** `docs/panel.md`, `CHANGELOG.md` und `newbedwars-panel/src/main/resources/web/{index.html,app.js,live.js}`, `web/PanelServer.java`, `web/SessionCookie.java` im Repository `l299l/NewBedwars-Free` (Zweig `master`, 2026-12-12).
 
-**Folge fürs Spec / Tickets.** In „Weboberflächen“ steht dann nicht mehr „ungetestet“, sondern: Unterdomain, z. B. `bedwars.mc.lucafb.net` (der Platz dafür ist durch das Wildcard-Zertifikat schon vorgesehen), Caddy leitet vollständig auf `127.0.0.1:<Port>` weiter, vorgeschaltet die Passkey-Prüfung. Die Panel-Konfiguration: `Bind: 127.0.0.1`, `Https.Enabled: false`, `TrustProxyHeaders: true`. Ticket 16 (Pfad `/admin/bedwars/`) braucht eine entsprechende Änderung, und das Glossar-Wort „unter dem Admin-Panel“ passt nur noch inhaltlich (Link aus dem Admin-Panel), nicht mehr als Adresse.
+**Folge fürs Spec / Tickets.** In „Weboberflächen“ steht dann nicht mehr „ungetestet“, sondern: Unterdomain, z. B. `bd.mc.lucafb.net` (der Platz dafür ist durch das Wildcard-Zertifikat schon vorgesehen), Caddy leitet vollständig auf `127.0.0.1:<Port>` weiter, vorgeschaltet die Passkey-Prüfung. Die Panel-Konfiguration: `Bind: 127.0.0.1`, `Https.Enabled: false`, `TrustProxyHeaders: true`. Ticket 16 (Pfad `/admin/bedwars/`) braucht eine entsprechende Änderung, und das Glossar-Wort „unter dem Admin-Panel“ passt nur noch inhaltlich (Link aus dem Admin-Panel), nicht mehr als Adresse.
 
 ## 4. Paper-Version
 
