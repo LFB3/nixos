@@ -6,7 +6,7 @@ Stand: 2026-12-12. Antworten auf die offenen Fragen aus `docs/minecraft-spec.md`
 
 | Frage | Antwort | Folge fürs Spec |
 |---|---|---|
-| Geyser-Transport | `bedrock.transport: nethernet` (Standard); RakNet-only gibt es nicht mehr | RakNet nicht parallel nötig; Signaling-TCP-Port per `-DgeyserSignalingPort` |
+| Geyser-Transport | `bedrock.transport: nethernet` (Standard); RakNet-only gibt es nicht mehr | RakNet nicht parallel nötig; Signaling hinter Caddy mit `bedrock.port: 19133`, `webrtc-port: 19132` |
 | Floodgate mit NetherNet | keine transportabhängige Einstellung gefunden | **ungeprüft**, in Ticket 05 testen |
 | Bedwars-Panel im Unterpfad | **funktioniert nicht** ohne Umschreiben der Antworten | **Rückfall auf Unterdomain** |
 | Paper-Version | **26.3** für alle Backends (NewBedwars und LifeStealZ laufen dort) | **Paper 26.x braucht JDK 25**, nicht JDK 21 |
@@ -20,27 +20,30 @@ Stand: 2026-12-12. Antworten auf die offenen Fragen aus `docs/minecraft-spec.md`
 - **RakNet parallel ist nicht nötig.** `both` existiert, verlangt aber zwei getrennte UDP-Ports (`bedrock.port` und `bedrock.webrtc-port`). Der Geyser-Blog nennt die Umstellung: Bedrock-Clients hören ab Bedrock 26.40 auf, RakNet zu sprechen.
 - NetherNet braucht zusätzlich zum UDP-Port einen **TCP-Port für das Signaling**. Standardmäßig ist es derselbe Port wie `bedrock.port` (19132). `bedrock.webrtc-port: 0` bedeutet: UDP auf `bedrock.port`.
 - Das eingebaute Signaling (`bedrock.signaling.mode: builtin`) kann selbst HTTPS sprechen (`signaling.builtin.https.certificate`). Der Blog nennt als Alternative ausdrücklich einen **Reverse-Proxy vor dem Signaling-Port**. Das passt zum Plan mit Caddy auf TCP 19132.
-- Der TCP-Port des Signalings ist **kein normaler Config-Schlüssel**, sondern wird per Systemeigenschaft `-DgeyserSignalingPort=<Port>` gesetzt und fällt sonst auf `bedrock.port` zurück. Für den Plan (Caddy auf TCP 19132, Geyser intern auf 19133) also `-DgeyserSignalingPort=19133` in den JVM-Argumenten des Proxys und `bedrock.port: 19132` für UDP.
+- **Hinter Caddy** (laut Geyser-Wiki „HTTPS for NetherNet“, Reiter Reverse proxy): `bedrock.port: 19133` (Signaling-TCP, nur lokal) und `bedrock.webrtc-port: 19132` (UDP fürs Spielen). Caddy lauscht auf TCP 19132 und leitet an `127.0.0.1:19133` weiter. `bedrock.address` bleibt `0.0.0.0` (NetherNet funktioniert nicht, wenn Geyser nur auf 127.0.0.1 lauscht). Port 19133 wird nicht geöffnet.
+- Caddy muss für diesen Server **HTTP/3 abschalten** (`protocols h1 h2`), sonst belegt es UDP 19132, das Geyser zum Spielen braucht. Die Seiten auf 443 sind davon nicht betroffen, wenn die Einstellung nur den Server auf 19132 trifft (in Ticket 03 prüfen).
+- Geyser muss Caddy vertrauen, um die echte Spieleradresse zu sehen: `advanced.bedrock.signaling-trusted-proxies: [127.0.0.1]`.
 - `bedrock.signaling.advertise-addresses` bestimmt, welche Adressen Spielern für die WebRTC-Verbindung genannt werden. Für den Plan: `mc.lucafb.net`. Ohne Port gilt der UDP-Port von NetherNet.
 - `clone-remote-port` funktioniert nur mit externem Signaling. Auf dem Proxy bleibt es aus.
-- Hinter einem Reverse-Proxy gibt es `advanced.bedrock.signaling-trusted-proxies`, damit Geyser die echte Spieler-Adresse nicht als 127.0.0.1 sieht. Das hängt mit der Drosselung pro IP zusammen und gehört in Ticket 03/05.
+- Die Spieleradresse ist für die Drosselung pro IP wichtig (Ticket 03/05).
 
 **Quellen.**
 - Geyser-Quellcode `GeyserConfig.java`, `ConfigMigrations.java`, Testdateien `core/src/test/resources/configuration/tests/v11-raknet-only-removal.yml` und `v10-signaling.yml` (GitHub `GeyserMC/Geyser`, Zweig `master`, abgerufen 2026-12-12).
 - Geyser-Blog „Preparing for NetherNet“: https://geysermc.org/blog/preparing-for-nethernet
+- Geyser-Wiki „HTTPS for NetherNet“ (Caddy, Ports, vertrauenswürdige Proxys): https://github.com/GeyserMC/GeyserWebsite/blob/master/wiki/geyser/nethernet-https.mdx
 - Geyser-Version auf Modrinth für Velocity: `2.12.2-b1333`, Minecraft-Version 26.3 (API `modrinth.com/v2/project/geyser/version`).
 
-**Ungeprüft.** Das Verhalten des Geyser-Plugins unter Velocity im Zusammenspiel mit Caddy (Reihenfolge, Zertifikat, Spieleradresse) wird erst auf der VM sichtbar. Prüfpunkt in Ticket 05.
+**Betreiber-Hinweis (2026-12-12).** Geyser und Floodgate führen auf ihren Webseiten beide 26.3 als neueste Version. Geyser hinter Velocity und Caddy ist durch die Wiki-Seite oben abgedeckt und gilt als machbar. Die endgültige Bestätigung bringt der Join-Test auf der VM (Ticket 05).
 
-**Folge fürs Spec.** In „Zertifikate und Adresse“ die Zeile „Geyser-Signaling läuft intern auf 19133“ um den Hinweis ergänzen, dass dafür `-DgeyserSignalingPort=19133` nötig ist. „RakNet parallel“ entfällt.
+**Folge fürs Spec.** In „Zertifikate und Adresse“ die Zeile „Geyser-Signaling läuft intern auf 19133“ um `bedrock.port: 19133`, `webrtc-port: 19132`, `signaling-trusted-proxies` und „HTTP/3 für den Caddy-Server auf 19132 aus“ ergänzen. „RakNet parallel“ entfällt.
 
 ## 2. Floodgate mit NetherNet
 
-**Antwort.** In den gelesenen Quellen steht keine Einstellung, die Floodgate vom Transport abhängig macht. Floodgate Velocity gibt es als Modrinth-Version `2.2.7-b69` für Minecraft bis 26.1.2. Ein ausdrücklicher Beleg für „funktioniert mit NetherNet“ fehlt.
+**Antwort.** In den gelesenen Quellen steht keine Einstellung, die Floodgate vom Transport abhängig macht. Floodgate (Velocity) ist laut Betreiber-Hinweis auf der Floodgate-Webseite bis 26.3 verfügbar (die Modrinth-Liste nannte nur 26.1.2, die Webseite gilt). Ein ausdrücklicher Beleg für „funktioniert mit NetherNet“ fehlt.
 
 **Quellen.** Geyser-Blog (siehe oben), Modrinth-API für `floodgate`. Ein offenes Problem im Floodgate-Tracker (#691) betrifft Skins auf Velocity, nicht den Transport.
 
-**Ungeprüft.** Bedrock-Beitritt mit Präfix auf Proxy und Backends. Ticket 05 testet das echt. Auffällig: Floodgate nennt 26.1.2 als neueste Spielversion, Paper läuft auf 26.3. Das gilt es beim Join-Test zu beachten.
+**Ungeprüft.** Bedrock-Beitritt mit Präfix auf Proxy und Backends. Ticket 05 testet das echt.
 
 ## 3. Bedwars-Panel im Unterpfad `/admin/bedwars/`
 
@@ -77,8 +80,8 @@ Belege aus dem Quellcode des Panels (`newbedwars-panel`, Version 2.9-beta):
 | LifeStealZ 2.21.1 | Paper/Purpur 1.21.4 bis **26.3** (neueste Version, bis 26.3 gelistet) | Modrinth-API `lifestealz` |
 | Paper 26.3 | Status SUPPORTED, neueste Build-Nummer 273 | PaperMC-Fill-API |
 | Paper 26.4 | SUPPORTED, aber erst Build 64 | PaperMC-Fill-API |
-| Geyser (Velocity) | bis 26.3 gelistet | Modrinth-API |
-| Floodgate (Velocity) | bis 26.1.2 gelistet | Modrinth-API |
+| Geyser (Velocity) | bis 26.3 (Webseite und Modrinth) | Geyser-Webseite, Modrinth-API |
+| Floodgate (Velocity) | bis 26.3 (Webseite, Betreiber-Hinweis; Modrinth-Liste nannte nur 26.1.2) | Floodgate-Webseite |
 
 Entscheidung des Betreibers: Lifesteal und Bedwars laufen jeweils auf der **neuesten Version, die ihr Plugin erlaubt**. Im Moment ist das für beide 26.3 (NewBedwars erlaubt 26.4, LifeStealZ nur bis 26.3; 26.4 ist neu). Beide Server laufen auf getrennten Paper-Prozessen und dürfen später auseinanderlaufen. Die Lobby folgt dem Bedwars-Server, weil NewBedwars „in gleicher Version auf jedem Server“ verlangt (gemeint ist die Plugin-Version, siehe README).
 
@@ -112,5 +115,5 @@ Entscheidung des Betreibers: Lifesteal und Bedwars laufen jeweils auf der **neue
 1. JDK 25 für alle Java-Prozesse statt JDK 21 für Paper (Abschnitt „Betrieb“).
 2. Eine Paper-Version pro Backend, derzeit 26.3 überall (Abschnitt „Aufbau des Netzwerks“).
 3. Bedwars-Panel auf Unterdomain statt `/admin/bedwars/` (Abschnitt „Weboberflächen“, Ticket 16, Abnahme-Checkliste in Ticket 22).
-4. Geyser-Signaling-Port über `-DgeyserSignalingPort=19133`, kein RakNet (Abschnitt „Zertifikate und Adresse“, Tickets 03 und 05).
+4. Geyser-Signaling hinter Caddy über `bedrock.port: 19133` und `webrtc-port: 19132`, HTTP/3 für den Caddy-Server auf 19132 aus, kein RakNet (Abschnitt „Zertifikate und Adresse“, Tickets 03 und 05).
 5. „Noch offen“ im Spec verweist auf diese Notiz (bis auf den Weg der Handy-Benachrichtigung).
