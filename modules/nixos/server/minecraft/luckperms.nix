@@ -6,18 +6,26 @@
 let
   yaml = pkgs.formats.yaml { };
   version = "5.5.96";
+  build = "1683";
   secretFile = config.age.secrets.luckperms-db-password.path;
 
   jars = {
-    # https://luckperms.net/download (Build 1683). Der tägliche Updater (Ticket 19) hebt Version und Hash an.
+    # https://luckperms.net/download (Build `build`). Der tägliche Updater (Ticket 19) hebt Version und Hash an.
     velocity = pkgs.fetchurl {
-      url = "https://download.luckperms.net/1683/velocity/LuckPerms-Velocity-${version}.jar";
+      url = "https://download.luckperms.net/${build}/velocity/LuckPerms-Velocity-${version}.jar";
       sha512 = "0r7mm9r1kmay3bg063w4ym2vf942w53632mqslav7gqh85i85prfxx0y12vh87winp7rjk7qjq94r5zj067jqnpyl8wj0fdbr0whyk1";
     };
     bukkit = pkgs.fetchurl {
-      url = "https://download.luckperms.net/1683/bukkit/loader/LuckPerms-Bukkit-${version}.jar";
+      url = "https://download.luckperms.net/${build}/bukkit/loader/LuckPerms-Bukkit-${version}.jar";
       sha512 = "162jcfgpfc2mhcpsp92v29rlxddcwqqvgkiw20z6vw6s8wxia1bg3fb1xdwm9s6wsxhn6j8dam85rnyizgqn39p7z8pjis532bvv1zf";
     };
+  };
+
+  # Datenordner je Plattform: Velocity schreibt klein (`luckperms`), Bukkit groß (`LuckPerms`).
+  # Der Velocity-Pfad ist nicht belegt, auf der VM mit `/lp info` bzw. der Log-Zeile zum Speichertyp prüfen.
+  configPath = {
+    velocity = "plugins/luckperms/config.yml";
+    bukkit = "plugins/LuckPerms/config.yml";
   };
 
   # Platzhalter für das Passwort, ersetzt beim Start aus agenix.
@@ -35,7 +43,6 @@ let
       };
       messaging-service = "sql";
       sync-minutes = 3;
-      watch-files = true;
     };
 in
 {
@@ -74,10 +81,12 @@ in
 
     services.minecraft-servers.servers = lib.mapAttrs (name: s: {
       symlinks."plugins/LuckPerms.jar" = jars.${s.jar};
-      files."plugins/LuckPerms/config.yml" = luckpermsConfig name;
+      files.${configPath.${s.jar}} = luckpermsConfig name;
       extraStartPre = ''
         pw=$(< ${secretFile})
-        sed -i "s|@LUCKPERMS_DB_PASSWORD@|$pw|" plugins/LuckPerms/config.yml
+        # Das Passwort ist nur alphanumerisch, sonst bräche sed bzw. das YAML.
+        [[ $pw =~ ^[A-Za-z0-9]+$ ]] || { echo "luckperms-db-password muss alphanumerisch sein" >&2; exit 1; }
+        sed -i "s|@LUCKPERMS_DB_PASSWORD@|$pw|" ${configPath.${s.jar}}
       '';
     }) config.mc.luckperms;
   };

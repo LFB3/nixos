@@ -19,6 +19,7 @@ Geschrieben und per `nix eval` der `oracle`-Konfiguration geprüft. Ein Bau und 
 - Secret `secrets/luckperms-db-password.age` (Empfänger `luca` und `oracle`), Passwort wird beim Start per `sed` in die Konfiguration eingesetzt.
 
 Offen für die VM-Abnahme:
+- [ ] Velocity liest `plugins/luckperms/config.yml` (Pfad nicht belegt; Log-Zeile zum Speichertyp muss MariaDB nennen, sonst Pfad anpassen)
 - [ ] Beide Server verbinden sich mit MariaDB (Log: `Successfully enabled`, Tabellen `luckperms_*` vorhanden)
 - [ ] `/lp group default permission set test.foo true` auf dem Proxy ist auf der Lobby ohne Neustart sichtbar (`/lp networksync` erzwingt es)
 - [ ] `/lp info` zeigt auf Proxy und Lobby verschiedene `server`-Kontexte

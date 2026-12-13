@@ -12,8 +12,15 @@ let
     mysql=${config.services.mysql.package}/bin/mysql
     ${lib.concatMapStringsSep "\n" (u: ''
       pw=$(< ${u.passwordFile})
-      # Passwort nur auf den Wert aus dem Secret setzen; es steht nie in einer Datei im Nix-Store.
-      $mysql --batch -e "CREATE USER IF NOT EXISTS '${u.name}'@'127.0.0.1' IDENTIFIED BY '$pw'; ALTER USER '${u.name}'@'127.0.0.1' IDENTIFIED BY '$pw'; GRANT ${u.privileges} ON \`${u.database}\`.* TO '${u.name}'@'127.0.0.1'; FLUSH PRIVILEGES;"
+      # Das Passwort ist nur alphanumerisch, sonst bräche das SQL.
+      [[ $pw =~ ^[A-Za-z0-9]+$ ]] || { echo "Passwort von ${u.name} muss alphanumerisch sein" >&2; exit 1; }
+      # SQL per stdin, damit das Passwort nicht in der Prozessliste steht; nie im Nix-Store.
+      $mysql --batch <<SQL
+      CREATE USER IF NOT EXISTS '${u.name}'@'127.0.0.1' IDENTIFIED BY '$pw';
+      ALTER USER '${u.name}'@'127.0.0.1' IDENTIFIED BY '$pw';
+      GRANT ${u.privileges} ON \`${u.database}\`.* TO '${u.name}'@'127.0.0.1';
+      FLUSH PRIVILEGES;
+      SQL
     '') users}
   '';
 in
