@@ -9,6 +9,7 @@
     ../../modules/nixos/server/music-sync
     ../../modules/nixos/server/cloudflared.nix
     ../../modules/nixos/server/deploy-webhook.nix
+    ../../modules/nixos/server/minecraft/default.nix
   ];
 
   networking.hostName = "oracle";

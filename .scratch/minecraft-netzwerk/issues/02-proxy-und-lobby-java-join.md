@@ -11,3 +11,18 @@
 - [ ] Backends sind von außen nicht erreichbar, Identität über Forwarding-Secret
 - [ ] In der Lobby ist Bauen und Abbauen verhindert
 - [ ] Ein Deploy startet die Minecraft-Dienste nicht neu
+
+## Umsetzungsstand (Branch `minecraft-02`)
+
+Geschrieben und per `nix eval` der `oracle`-Konfiguration geprüft. Ein echter Bau und der Join-Test stehen noch aus (kein ARM-Builder hier, Prüfung auf der VM).
+
+- `modules/nixos/server/minecraft/{default,proxy,lobby,jvm-flags}.nix`, Flake-Input `nix-minecraft`, Secret `secrets/mc-forwarding-secret.age`.
+- Velocity 4.x mit JDK 25 (Paket-Standard wäre JRE 21), Paper 26.3 (bringt JDK 25 mit), Plugin `velocity-hub-command` 1.12 für `/hub` und `/lobby`.
+- `restartIfChanged` ist für alle Minecraft-Dienste aus.
+- Obergrenze 50 im Netzwerk ist nur Anzeige (Velocity erzwingt sie nicht), Lobby 40 wird erzwungen.
+- Lobby-Welt ist komplett leer (Flat-Generator, Luft, Void-Biom): Spieler fallen ins Void, bis eine Karte kommt.
+
+Offen für die VM-Abnahme:
+- [ ] Velocity-Konfig (`config-version`) und Paper-`paper-global.yml` werden ohne Fehler gelesen
+- [ ] Join landet in der Lobby, Forwarding-Secret greift, Backend-Port 25566 von außen zu
+- [ ] `/hub` und `/lobby` funktionieren, Plugin liest `plugins/velocity-hub/config.json`
