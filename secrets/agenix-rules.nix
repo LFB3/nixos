@@ -9,4 +9,5 @@ in
   "cloudflared-token.age".publicKeys = [ luca oracle ];
   "webhook-secret.age".publicKeys = [ luca oracle ];
   "mc-forwarding-secret.age".publicKeys = [ luca oracle ];
+  "luckperms-db-password.age".publicKeys = [ luca oracle ];
 }

@@ -5,6 +5,8 @@
   imports = [
     inputs.agenix.nixosModules.default
     inputs.nix-minecraft.nixosModules.minecraft-servers
+    ./mariadb.nix
+    ./luckperms.nix
     ./proxy.nix
     ./lobby.nix
   ];
