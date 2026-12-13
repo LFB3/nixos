@@ -94,12 +94,12 @@
           }
         ];
       };
+    };
 
-      homeConfigurations.luca = home-manager.lib.homeManagerConfiguration {
-        pkgs = nixpkgs.legacyPackages.${system};
-        extraSpecialArgs = { inherit inputs; };
-        modules = [ ./modules/home/default.nix ];
-      };
+    homeConfigurations.luca = home-manager.lib.homeManagerConfiguration {
+      pkgs = nixpkgs.legacyPackages.${system};
+      extraSpecialArgs = { inherit inputs; };
+      modules = [ ./modules/home/default.nix ];
     };
   };
 }
