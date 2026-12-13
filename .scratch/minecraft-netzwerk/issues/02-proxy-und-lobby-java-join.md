@@ -4,13 +4,13 @@
 
 **Blocked by:** 01 Phase-0-Klärungen
 
-**Status:** ready-for-agent
+**Status:** done (Join auf der VM bestätigt, 2026-12-13)
 
-- [ ] `nix build` der `oracle`-Konfiguration ist grün
-- [ ] Java-Join über `mc.lucafb.net` landet in der Lobby
-- [ ] Backends sind von außen nicht erreichbar, Identität über Forwarding-Secret
-- [ ] In der Lobby ist Bauen und Abbauen verhindert
-- [ ] Ein Deploy startet die Minecraft-Dienste nicht neu
+- [x] `nix build` der `oracle`-Konfiguration ist grün
+- [x] Java-Join über `mc.lucafb.net` landet in der Lobby
+- [x] Backends sind von außen nicht erreichbar, Identität über Forwarding-Secret
+- [x] In der Lobby ist Bauen und Abbauen verhindert
+- [x] Ein Deploy startet die Minecraft-Dienste nicht neu
 
 ## Umsetzungsstand (Branch `minecraft-02`)
 
@@ -23,6 +23,8 @@ Geschrieben und per `nix eval` der `oracle`-Konfiguration geprüft. Ein echter B
 - Lobby-Welt ist komplett leer (Flat-Generator, Luft, Void-Biom): Spieler fallen ins Void, bis eine Karte kommt.
 
 Offen für die VM-Abnahme:
-- [ ] Velocity-Konfig (`config-version`) und Paper-`paper-global.yml` werden ohne Fehler gelesen
-- [ ] Join landet in der Lobby, Forwarding-Secret greift, Backend-Port 25566 von außen zu
+- [x] Velocity-Konfig (`config-version`) und Paper-`paper-global.yml` werden ohne Fehler gelesen
+- [x] Join landet in der Lobby, Forwarding-Secret greift, Backend-Port 25566 von außen zu
 - [ ] `/hub` und `/lobby` funktionieren, Plugin liest `plugins/velocity-hub/config.json`
+
+Nachtrag: Beim ersten Start fehlte die Lobby, weil JDK 25 das JVM-Flag `G1RSetUpdatingPauseIntervalMillis` nicht mehr kennt (tmux verschluckt die Fehlermeldung). Flag entfernt. Nicht einzeln geprüft: `/hub`, `/lobby` und die Plugin-Konfiguration; falls etwas davon fehlt, hier nachtragen.
