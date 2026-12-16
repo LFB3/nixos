@@ -65,6 +65,7 @@ in
     mc.luckperms = {
       proxy.jar = "velocity";
       lobby.jar = "bukkit";
+      lifesteal.jar = "bukkit";
     };
 
     age.secrets.luckperms-db-password = {

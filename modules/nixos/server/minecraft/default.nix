@@ -1,5 +1,5 @@
 # Minecraft-Netzwerk auf `oracle`: gemeinsame Basis für Proxy und Backends.
-# Aufbau und Entscheidungen: docs/minecraft-spec.md. Die Server selbst stehen in proxy.nix und lobby.nix.
+# Aufbau und Entscheidungen: docs/minecraft-spec.md. Die Server selbst stehen in proxy.nix, lobby.nix und lifesteal.nix.
 { config, lib, inputs, ... }:
 {
   imports = [
@@ -9,6 +9,7 @@
     ./luckperms.nix
     ./proxy.nix
     ./lobby.nix
+    ./lifesteal.nix
   ];
 
   nixpkgs.overlays = [ inputs.nix-minecraft.overlay ];

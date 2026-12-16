@@ -28,9 +28,10 @@ let
     kick-existing-players = false;
     ping-passthrough = "DISABLED";
 
-    # Backends. Lifesteal und Bedwars tragen ihre Tickets (06, 07) selbst ein.
+    # Backends. Bedwars trägt Ticket 07 selbst ein. Wechsel aus der Lobby: `/server lifesteal`.
     servers = {
       lobby = "127.0.0.1:25566";
+      lifesteal = "127.0.0.1:25567";
       try = [ "lobby" ];
     };
     forced-hosts = { };
