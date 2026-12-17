@@ -21,7 +21,7 @@ let
       chmod +x $out/bin/lug-helper
       wrapProgram $out/bin/lug-helper \
         --prefix PATH : ${lib.makeBinPath [
-          pkgs.wineWowPackages.stagingFull
+          pkgs.wineWow64Packages.stagingFull
           pkgs.winetricks
           pkgs.zenity
           pkgs.curl
@@ -32,7 +32,7 @@ let
   };
 in {
   environment.systemPackages = with pkgs; [
-    wineWowPackages.stagingFull
+    wineWow64Packages.stagingFull
     winetricks
     zenity
     lutris
