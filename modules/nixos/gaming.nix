@@ -30,6 +30,7 @@ in {
 
   environment.systemPackages = with pkgs; [
     prismlauncher
+    heroic
     java-v3
     gamemode
     mangohud
