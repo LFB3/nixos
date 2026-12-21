@@ -20,6 +20,8 @@ window#waybar {
   color: #00ff99;
 }
 
+#custom-idle,
+#custom-lid,
 #clock,
 #network,
 #battery,
@@ -28,4 +30,14 @@ window#waybar {
 #pulseaudio,
 #tray {
   padding: 0 8px;
+}
+
+#custom-idle,
+#custom-lid {
+  color: #ffffff;
+}
+
+#custom-idle.on,
+#custom-lid.on {
+  color: #ff4444;
 }

@@ -3,12 +3,33 @@
   "position": "top",
   "height": 30,
   "modules-left": ["hyprland/workspaces", "hyprland/window"],
-  "modules-center": ["clock"],
+  "modules-center": ["custom/idle", "custom/lid", "clock"],
   "modules-right": ["pulseaudio", "network", "battery", "cpu", "memory", "tray"],
 
   "hyprland/workspaces": {
     "format": "{id}",
     "on-click": "activate"
+  },
+
+  "custom/idle": {
+    "exec": "if systemctl --user is-active -q idle-inhibit-manual; then echo '{\"alt\":\"on\",\"class\":\"on\",\"tooltip\":\"Bildschirmsperre aus (Klick: wieder aktivieren)\"}'; else echo '{\"alt\":\"off\",\"tooltip\":\"Bildschirmsperre aktiv (Klick: deaktivieren)\"}'; fi",
+    "return-type": "json",
+    "format": "{icon}",
+    "format-icons": { "on": "", "off": "" },
+    "interval": 10,
+    "signal": 8,
+    "on-click": "systemctl --user is-active -q idle-inhibit-manual && systemctl --user stop idle-inhibit-manual || systemctl --user start idle-inhibit-manual; pkill -RTMIN+8 waybar"
+  },
+
+  "custom/lid": {
+    "exec-if": "grep -qs 'Lid Switch' /proc/bus/input/devices",
+    "exec": "if systemctl --user is-active -q lid-inhibit; then echo '{\"alt\":\"on\",\"class\":\"on\",\"tooltip\":\"Zuklappen suspendiert nicht (Klick: wieder aktivieren)\"}'; else echo '{\"alt\":\"off\",\"tooltip\":\"Zuklappen suspendiert (Klick: deaktivieren)\"}'; fi",
+    "return-type": "json",
+    "format": "{icon}",
+    "format-icons": { "on": "", "off": "" },
+    "interval": 10,
+    "signal": 9,
+    "on-click": "systemctl --user is-active -q lid-inhibit && systemctl --user stop lid-inhibit || systemctl --user start lid-inhibit; pkill -RTMIN+9 waybar"
   },
 
   "clock": {
