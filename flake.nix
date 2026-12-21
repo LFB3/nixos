@@ -29,6 +29,11 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # Claude Code: stündlich aktualisiert, direkt aus Anthropics nativen Releases
+    claude-code = {
+      url = "github:sadjow/claude-code-nix";
+    };
+
     claude-desktop = {
       url = "github:aaddrick/claude-desktop-debian";
       inputs.nixpkgs.follows = "nixpkgs";

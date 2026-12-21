@@ -23,7 +23,7 @@
     rustfmt
     clippy
     rust-analyzer
-    claude-code
+    inputs.claude-code.packages.${pkgs.stdenv.hostPlatform.system}.claude-code   # sadjow/claude-code-nix (stündlich aktuell)
     inputs.claude-desktop.packages.${pkgs.stdenv.hostPlatform.system}.claude-desktop-fhs   # inoffizieller Linux-Build (aaddrick/claude-desktop-debian)
   ];
 }
