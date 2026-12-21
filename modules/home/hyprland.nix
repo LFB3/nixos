@@ -21,4 +21,16 @@
     };
     Install.WantedBy = [ "graphical-session.target" ];
   };
+
+  # Manuelle Schalter für die Waybar-Knöpfe: solange der Dienst läuft, hält er
+  # einen systemd-Inhibitor, der hypridle (idle) bzw. logind (Deckel) blockiert.
+  systemd.user.services.idle-inhibit-manual = {
+    Unit.Description = "Bildschirmsperre (hypridle) manuell verhindern";
+    Service.ExecStart = "${pkgs.systemd}/bin/systemd-inhibit --what=idle --who=waybar --why=\"Manuell per Waybar\" --mode=block ${pkgs.coreutils}/bin/sleep infinity";
+  };
+
+  systemd.user.services.lid-inhibit = {
+    Unit.Description = "Suspend beim Zuklappen manuell verhindern";
+    Service.ExecStart = "${pkgs.systemd}/bin/systemd-inhibit --what=handle-lid-switch --who=waybar --why=\"Manuell per Waybar\" --mode=block ${pkgs.coreutils}/bin/sleep infinity";
+  };
 }
