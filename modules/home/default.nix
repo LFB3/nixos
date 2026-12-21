@@ -6,6 +6,7 @@
     ./waybar.nix
     ./firefox.nix
     ./vicinae.nix
+    ./viewer.nix
     ./gaming.nix
     ./vesktop.nix
     ./stylix.nix

@@ -11,6 +11,8 @@
     vim
     coppwr   # PipeWire-Graph/Patchbay
     blender
+    mpv
+    nomacs   # Bildbetrachter (kann auch RAW/.nef)
 
     # Entwicklung
     gcc
