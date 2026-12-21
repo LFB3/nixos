@@ -4,6 +4,7 @@
     ./hardware-configuration.nix
     ../../modules/nixos/networking/laptop.nix
     ../../modules/nixos/secureboot.nix
+    ../../modules/nixos/fpga.nix
   ];
 
   networking.hostName = "laptop";
