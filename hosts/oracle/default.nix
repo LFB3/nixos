@@ -5,6 +5,7 @@
     (modulesPath + "/profiles/qemu-guest.nix")
     ./disk.nix
     ../../modules/nixos/server/default.nix
+    ../../modules/nixos/server/wireguard.nix
     ../../modules/nixos/server/cloudflared.nix
     ../../modules/nixos/server/deploy-webhook.nix
     ../../modules/nixos/server/minecraft/default.nix
