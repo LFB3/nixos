@@ -1,5 +1,8 @@
 { config, pkgs, inputs, ... }:
 {
+  # Dateien im LAN teilen (GUI); öffnet auch Port 53317 in der Firewall
+  programs.localsend.enable = true;
+
   environment.systemPackages = with pkgs; [
     git
     curl
