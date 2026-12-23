@@ -13,6 +13,8 @@
     blender
     mpv
     nomacs   # Bildbetrachter (kann auch RAW/.nef)
+    scrcpy   # Android-Bildschirm spiegeln und steuern (per USB oder WLAN)
+    android-tools   # adb und fastboot
 
     # Entwicklung
     gcc
