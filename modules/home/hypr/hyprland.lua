@@ -66,7 +66,7 @@ local vicinae     = "vicinae"
 -- Or execute your favorite apps at launch like this:
 --
 hl.on("hyprland.start", function () 
-  hl.exec_cmd("waybar & hyprpaper & vicinae server") -- hypridle runs as a systemd user service
+  hl.exec_cmd("waybar & hyprpaper & vicinae server & bitwarden --autostart") -- hypridle runs as a systemd user service
 end)
 
 
@@ -76,6 +76,7 @@ end)
 
 -- See https://wiki.hypr.land/configuring/core/environment-variables/
 
+hl.env("SSH_AUTH_SOCK", os.getenv("HOME") .. "/.bitwarden-ssh-agent.sock") -- Bitwarden-SSH-Agent
 hl.env("XCURSOR_SIZE", "24")
 hl.env("HYPRCURSOR_SIZE", "24")
 
