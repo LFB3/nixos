@@ -15,7 +15,6 @@
     ./ssh.nix
     ./kitty.nix
     ./mako.nix
-    ./mopidy.nix
     ./yazi.nix
   ];
 

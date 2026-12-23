@@ -1,5 +1,5 @@
 # music-sync: lädt die Diskografie der Künstler aus /srv/music-sync/artists.txt von YouTube Music
-# (yt-dlp, beste Qualität, mit Retries), schreibt Tags und sortiert per beets nach /srv/music (Navidrome).
+# (yt-dlp, beste Qualität, mit Retries), schreibt Tags und sortiert per beets nach /srv/music.
 # Manuell starten: `music-sync` oder `systemctl start music-sync`. Läuft zusätzlich täglich per Timer.
 { pkgs, ... }:
 let
@@ -8,7 +8,7 @@ let
 
   python = pkgs.python3.withPackages (ps: [ ps.ytmusicapi ps.mutagen ]);
 
-  # Zielstruktur für Navidrome: Albumartist/Album/01 - Titel.ext
+  # Zielstruktur: Albumartist/Album/01 - Titel.ext
   beetsConfig = (pkgs.formats.yaml { }).generate "beets-config.yaml" {
     directory = musicDir;
     library = "${syncDir}/beets/library.db";
@@ -43,10 +43,13 @@ in
 {
   environment.systemPackages = [ music-sync ];
 
-  systemd.tmpfiles.rules = [ "d ${syncDir} 0755 luca users -" ];
+  systemd.tmpfiles.rules = [
+    "d ${musicDir} 0755 luca users -"
+    "d ${syncDir} 0755 luca users -"
+  ];
 
   systemd.services.music-sync = {
-    description = "Musik von YouTube Music laden und für Navidrome einsortieren";
+    description = "Musik von YouTube Music laden und einsortieren";
     wants = [ "network-online.target" ];
     after = [ "network-online.target" ];
     serviceConfig = {

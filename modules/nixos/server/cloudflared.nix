@@ -1,5 +1,5 @@
-# Cloudflare Tunnel (remote-managed): macht Navidrome per HTTPS erreichbar, ohne offenen Port.
-# Ingress (Hostname -> http://localhost:4533) wird im Cloudflare-Dashboard unter
+# Cloudflare Tunnel (remote-managed): macht Dienste der VM per HTTPS erreichbar, ohne offenen Port.
+# Ingress (Hostname -> http://localhost:<Port>) wird im Cloudflare-Dashboard unter
 # Zero Trust -> Networks -> Tunnels -> <Tunnel> -> Public Hostname konfiguriert.
 # Token-Secret: secrets/cloudflared-token.age mit dem Inhalt  TUNNEL_TOKEN=eyJ...
 { config, pkgs, inputs, ... }:

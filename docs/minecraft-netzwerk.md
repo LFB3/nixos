@@ -159,7 +159,7 @@ LifeStealZ lief bisher auf Paper 26.3. Wenn Lifesteal, Lobby und Bedwars auf der
 | lifesteal | 6 GB | 7,5 GB | per Dashboard |
 | bedwars | 3 GB | 4,5 GB | per Dashboard |
 | MariaDB | 256 MB Pool | 0,5 GB | ja |
-| Website + Admin + Caddy + Navidrome + cloudflared | – | 0,7 GB | ja |
+| Website + Admin + Caddy + cloudflared | – | 0,7 GB | ja |
 | NixOS, Page Cache, Puffer | – | ~4 GB | |
 | **Summe** | | **~21,3 GB** | Reserve ~2,7 GB |
 
@@ -188,7 +188,7 @@ Hinweise:
 
 Die VM hat eine öffentliche IP. Empfohlen: als Reserved Public IP festschreiben.
 
-**DNS und Hostname `mc.lucafb.net` (wichtig):** Java und Bedrock sollen sich mit `mc.lucafb.net` verbinden, dasselbe soll die Website sein. Cloudflare transportiert im normalen (proxied) Modus kein Minecraft-TCP/UDP. Der Name muss deshalb ein **A-Record (und AAAA, falls IPv6) auf die VM-IP mit „DNS only“** (graue Wolke) sein. Ein Cloudflare-Tunnel-Hostname ist dagegen eine proxied CNAME, die auf demselben Namen **nicht** neben einem A-Record existieren kann. Folge: Die Website unter `mc.lucafb.net` kann nicht durch den Tunnel laufen, sondern wird direkt von der VM über **Caddy** (Port 443, Zertifikat per `security.acme` mit DNS-01 über die Cloudflare-API, siehe „Zertifikate und NetherNet“) ausgeliefert. Der Tunnel bleibt für `vm.lucafb.net` (Webhook) und Navidrome unverändert.
+**DNS und Hostname `mc.lucafb.net` (wichtig):** Java und Bedrock sollen sich mit `mc.lucafb.net` verbinden, dasselbe soll die Website sein. Cloudflare transportiert im normalen (proxied) Modus kein Minecraft-TCP/UDP. Der Name muss deshalb ein **A-Record (und AAAA, falls IPv6) auf die VM-IP mit „DNS only“** (graue Wolke) sein. Ein Cloudflare-Tunnel-Hostname ist dagegen eine proxied CNAME, die auf demselben Namen **nicht** neben einem A-Record existieren kann. Folge: Die Website unter `mc.lucafb.net` kann nicht durch den Tunnel laufen, sondern wird direkt von der VM über **Caddy** (Port 443, Zertifikat per `security.acme` mit DNS-01 über die Cloudflare-API, siehe „Zertifikate und NetherNet“) ausgeliefert. Der Tunnel bleibt für `vm.lucafb.net` (Webhook) unverändert.
 
 Was das für die Sicherheit bedeutet: Die IP der VM ist durch den Spielserver ohnehin öffentlich, Cloudflare als Schutzschild vor der Website hätte also wenig gebracht. Dafür fallen Cloudflares WAF/DDoS-Filter für die Website weg. Das Admin-Panel schützen Passkeys, Rate-Limit und Rechtetrennung (siehe Dashboard-Dokument). Alternativen: Website auf eine Subdomain mit Tunnel (z. B. `www.mc.lucafb.net`), und `mc.lucafb.net` bleibt nur der Spielzugang. Entscheidung siehe Abschnitt „Offene Entscheidungen“ im Dashboard-Dokument. Der DNS-Eintrag für `mc.` muss deshalb „DNS only“ (graue Wolke) sein.
 

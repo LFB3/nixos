@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Lädt die komplette Diskografie der Künstler aus artists.txt von YouTube Music,
-schreibt saubere Tags, und sortiert alles per beets nach Navidrome.
+schreibt saubere Tags, und sortiert alles per beets ein.
 
 Ablauf pro Künstler:
   1. Künstler über ytmusicapi suchen (oder feste Channel-ID aus artists.txt)
