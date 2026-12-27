@@ -15,6 +15,7 @@
     coppwr   # PipeWire-Graph/Patchbay
     blender
     mpv
+    sox      # Audioaufnahme, u.a. für /voice in Claude Code
     nomacs   # Bildbetrachter (kann auch RAW/.nef)
     zapzap   # WhatsApp-Client
     scrcpy   # Android-Bildschirm spiegeln und steuern (per USB oder WLAN)
