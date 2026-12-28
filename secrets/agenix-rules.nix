@@ -13,4 +13,7 @@ in
   "webhook-secret.age".publicKeys = [ luca oracle ];
   "mc-forwarding-secret.age".publicKeys = [ luca oracle ];
   "luckperms-db-password.age".publicKeys = [ luca oracle ];
+  "syncthing-pc.age".publicKeys = [ luca laptop ];
+  "syncthing-laptop.age".publicKeys = [ laptop luca ];
+  "syncthing-oracle.age".publicKeys = [ luca oracle ];
 }

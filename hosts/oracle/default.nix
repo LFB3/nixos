@@ -10,6 +10,7 @@
     ../../modules/nixos/server/nextcloud.nix
     ../../modules/nixos/server/deploy-webhook.nix
     ../../modules/nixos/server/vaultwarden.nix
+    ../../modules/nixos/syncthing
     ../../modules/nixos/server/minecraft/default.nix
   ];
 

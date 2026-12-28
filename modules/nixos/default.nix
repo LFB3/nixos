@@ -13,5 +13,6 @@
     ./oom.nix
     ./power-management.nix
     ./stylix.nix
+    ./syncthing
   ];
 }
