@@ -1,6 +1,6 @@
 { config, pkgs, ... }:
 {
-  imports = [ ./wireguard-client.nix ];
+  imports = [ ./wireguard-client.nix ./wireguard-server-route.nix ];
 
   networking.networkmanager.enable = true;
   networking.wireless.iwd.enable = true;
